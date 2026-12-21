@@ -19,7 +19,7 @@ Links: [statements](Challenge.lean) · [correspondence record](FORMALIZATION_REP
 local version of the check of Lean's Comparator passed: the Challenge and the Solution agree on every
 compared declaration and on every constant it reaches, they use only the permitted axioms, and the
 Solution replays in the kernel checkers `leanchecker` and NanoDa. The strict build (`--wfail`) of the
-library and of both Solutions passed. <!-- STATUS: CI, preflight -->
+library and of both Solutions passed. On 21 December 2026, the [CI](https://github.com/igor-kortchemski/minimal-factorizations-long-cycle/actions/runs/50783096811) and the full mechanical preflight of [Palomar](https://github.com/PalomarRegistry), run by the maintainer, passed on commit `fd91485` for both entries ([Theorem 1.3 and Corollary 4.14](https://github.com/igor-kortchemski/minimal-factorizations-long-cycle/actions/runs/50787681135), [Theorem 3.6](https://github.com/igor-kortchemski/minimal-factorizations-long-cycle/actions/runs/50787686355)); the only warning is that the Challenges exceed the preferred review size. Later commits change documentation only. This preflight is the submitter's check, distinct from Palomar's own verification of a submitted commit.
 <!-- END VERIFICATION STATUS -->
 
 ## Main results

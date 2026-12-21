@@ -170,7 +170,7 @@ review:
     independent agent reviewers before the proofs began and ratified by the author on 20 December 2026,
     after the proofs were complete, and have not changed since approval. The
     main proofs were re-audited by independent agents, the others only checked
-    by the kernel. STATUS-PLACEHOLDER
+    by the kernel. On 21 December 2026, the CI and the full mechanical Palomar preflight of both entries, run by the maintainer, passed on commit fd91485 (runs 50783096811, 50787681135 and 50787686355); later commits change documentation only.
 alignment:
   namespace: MinimalFactorizationsLongCycle
   statements:
