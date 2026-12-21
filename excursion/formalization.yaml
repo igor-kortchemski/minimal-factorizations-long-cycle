@@ -1,0 +1,488 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: "The geometry of random minimal factorizations of a long cycle via biconditioned bitype random trees"
+  description: >-
+    Theorem 3.6 of "The geometry of random minimal factorizations of a long
+    cycle via biconditioned bitype random trees" by Valentin Feray and Igor
+    Kortchemski (Ann. H. Lebesgue 1 (2018), 149-226), from the Lean 4
+    formalization of all its numbered results and of the authors' corrigendum
+    (2021). This entry compares Theorem 3.6, with the companions
+    exists_unique_igLevyLaw, exists_unique_igBridgeLaw and
+    aemeasurable_paperVervaat, and the lemma measurable_zeroPad of
+    random-trees-lean. Let 1 <= K_n <= n-1 for n >= 2, with K_n/sqrt(n) tending
+    to c in (0, infinity). Let T_n be the alternating two-type BGW tree with a
+    black root, conditioned to have n - K_n black and K_n + 1 white vertices,
+    whose black and white offspring laws are of the Borel form
+    a b^k (k+1)^(k-1)/k! with means (K_n + 1)/(n - K_n) and (n - K_n)/(K_n + 1),
+    and let T'_n be defined in the same way except that the offspring law of
+    the root is shifted by one. List the black vertices in depth-first order
+    and let B_i be the sum, over the first i of them, of their numbers of
+    grandchildren minus one. Theorem 3.6: for both trees, the path
+    u -> c B_{floor(u(n-K_n))}/n on [0,1], padded by 0 on [-1,0) and
+    represented on [0,2], converges in law for the J1 topology to the
+    excursion X^exc padded in the same way. X^exc is the Vervaat transform,
+    rotated at the rightmost minimum, of the bridge from 0 to 0 in unit time of
+    the Levy process X with E exp(-lambda X_t) = exp(t c^2 (1 - sqrt(1 + 2
+    lambda/c)) + t lambda c); the limit holds for every law of this bridge, and
+    the companions show that the laws of X and of the bridge exist and are
+    unique and that the law of X^exc is a genuine image measure. The other
+    statements of the formalization, among them Theorem 1.3 and Corollary 4.14,
+    are compared in a first entry, with comparator.json.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: [60C05, 05A05, 60F17, 60G51, 05C05]
+sources:
+  - title: "The geometry of random minimal factorizations of a long cycle via biconditioned bitype random trees"
+    authors: [Valentin Féray, Igor Kortchemski]
+    id: arXiv:1712.06542v2
+    type: paper
+    location: https://arxiv.org/abs/1712.06542v2
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Ann. H. Lebesgue 1 (2018), 149-226, doi:10.5802/ahl.5, with the same
+      numbering. Proposition 4.8, Lemmas 4.12 and 4.13, Corollary 4.14 and
+      Proposition 4.15 are formalized in the corrected form of the authors'
+      corrigendum of 28 June 2021,
+      https://igor-kortchemski.perso.math.cnrs.fr/articles/corrigendum.pdf, with
+      the black scale sigma_n sqrt(n - K_n). Igor Kortchemski, a coauthor of the
+      paper, directed the formalization. The paper is not redistributed in this
+      repository and is not covered by the code license.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      Lake dependency, v1.1.1, commit 36f785f75a74ebbe35231a7976e0c8d97f70fdc8:
+      Skorokhod space, Brownian bridges, Levy processes, plane trees and BGW
+      laws, laminations and the Brownian triangulation. The Challenges do not
+      import it; they restate every definition they reach.
+status:
+  scope: >-
+    The repository proves 67 theorems: the 40 numbered results of the paper, as
+    61 theorems since some are split into parts, and six companion statements,
+    with no cited result assumed. This entry compares four of them, listed in
+    excursion/comparator.json and restated in ChallengeExcursion.lean with
+    Mathlib imports only: Theorem 3.6 and the companions
+    exists_unique_igLevyLaw, exists_unique_igBridgeLaw and
+    aemeasurable_paperVervaat; it also compares the lemma measurable_zeroPad of
+    random-trees-lean. Theorem 1.3, Corollary 4.14 and the companion
+    aemeasurable_paperCadlagCompacts are compared in a first entry, with
+    comparator.json. The other 56 theorems are proved but not restated in a
+    Challenge. The Challenge has one definition hole, the metric structure
+    BGW.Skorokhod.instMetricSpace on the Skorokhod space, determined by the
+    compared theorem dist_eq_j1Dist (its distance is the J1 distance) and
+    Mathlib's MetricSpace.ext. Outside the scope are the remarks.
+  # The sorries of the Challenges are deliberate and are not counted here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: MinimalFactorizationsLongCycle.theorem3_6
+      file: MinimalFactorizationsLongCycle/Statements/Section3Limits.lean
+      comparator_config: excursion/comparator.json
+automation:
+  methods:
+    - method: agent
+      framework: AI coding agents with a coordinating agent
+      tool_setup: >-
+        Lean 4.35.0 and Mathlib v4.35.0, with Claude, GPT and Kimi models as
+        coding agents and Gemini for reviews. All statements were drafted,
+        audited against the paper by agents of several model families, and read
+        back blind before proof work. The statements of Theorem 1.3, Theorem
+        3.6 and Corollary 4.14 were approved provisionally by two independent
+        agent reviewers before the proofs began, while the author was away, and ratified by the author
+        on 20 December 2026; the statements did not change after approval. The
+        kernel checked every proof, and independent agents re-audited the main
+        proofs.
+      prompting_notes: >-
+        Formalize every numbered result of the paper, self-contained, preserving
+        hypotheses, quantifiers and boundary cases; use the corrigendum's
+        corrected form where it applies; when a printed statement or argument is
+        faulty, record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Agent audits are not
+    human peer review, and no human line-by-line review of the proofs is
+    claimed.
+fidelity:
+  divergences: >-
+    Nine corrections are recorded in FORMALIZATION_REPORT.md. The corrigendum
+    normalizes the black walk by sigma_n sqrt(n), with which its constant
+    alpha_gamma = sqrt(gamma)/(1-gamma) is inconsistent with its Lemma 4.12;
+    Proposition 4.8, Lemmas 4.12 and 4.13, Corollary 4.14 and Proposition 4.15
+    are stated with the black scale sigma_n sqrt(n - K_n), the coefficient
+    sqrt(gamma/(1-gamma)) and the scale D_n/sqrt(1-gamma). Lemma 4.1 is stated
+    for the closure of L(Z), which equals L(Z) almost surely for X^exc; Lemma
+    4.9 adds Z >= 0; Proposition 4.5 and Lemma 4.7 use (H1'), uniqueness of the
+    times r in (s,t) with min(Z_{r-}, Z_r) = inf over [s,t] of Z, which X^exc
+    satisfies (Lemma 4.2, also proved with the printed (H1)). Typos and boundary
+    cases are repaired: orientation, events in the proof of Theorem 1.3(i), a
+    sign in the proof of Proposition 3.7, the range n >= 2, and the boundary
+    cases of Lemmas 2.3, 3.2(ii), 3.3, Corollary 3.4, Lemmas 3.10, 4.4, 4.11,
+    Proposition 4.8 and Lemma 4.16(iii). Form choices: orientation
+    exp(-2 pi i t); compact sets coded by chords are closures; random compact
+    sets are laws on the nonempty compact subsets of the closed disk; Theorem
+    3.6 and Proposition 4.5 are stated on [0,2], with paths padded by 0; the
+    Vervaat transform rotates at the rightmost minimum; Theorem 1.3 is stated
+    with the named limits L_0, L_c, L_inf, for every law of the bridge; and
+    1 <= K_n <= n-1 for n >= 2.
+review:
+  status: agent-audited; main statements approved provisionally by two agent reviewers before the proofs began and ratified by the author; proofs kernel-checked, not human-reviewed
+  notes: >-
+    Local checks of December 2026, detailed in FORMALIZATION_REPORT.md: for
+    each of comparator.json and excursion/comparator.json, comparison of the
+    Challenge with the Solution, permitted axioms, and replay of the Solution by
+    leanchecker and NanoDa, all passed; strict build of the library and of both
+    Solutions. All statements were audited by agents of several model families
+    and read back blind before the proofs. The statements of Theorem 1.3,
+    Theorem 3.6 and Corollary 4.14 were approved provisionally by two
+    independent agent reviewers before the proofs began and ratified by the author on 20 December 2026,
+    after the proofs were complete, and have not changed since approval. The
+    main proofs were re-audited by independent agents, the others only checked
+    by the kernel. STATUS-PLACEHOLDER
+alignment:
+  namespace: MinimalFactorizationsLongCycle
+  statements:
+    - source: 'Proposition 1.1'
+      lean: MinimalFactorizationsLongCycle.proposition1_1
+      module: MinimalFactorizationsLongCycle.Statements.Section1
+      status: proved
+      note: 'Law of the prefix partition; not compared'
+    - source: 'Corollary 1.2(i)'
+      lean: MinimalFactorizationsLongCycle.corollary1_2_i
+      module: MinimalFactorizationsLongCycle.Statements.Section1
+      status: proved
+      note: 'First and last n-2 factors have the same law; not compared'
+    - source: 'Corollary 1.2(ii)'
+      lean: MinimalFactorizationsLongCycle.corollary1_2_ii_law
+      module: MinimalFactorizationsLongCycle.Statements.Section1
+      status: proved
+      note: 'Law of the first transposition; not compared'
+    - source: 'Corollary 1.2(ii)'
+      lean: MinimalFactorizationsLongCycle.corollary1_2_ii_borel
+      module: MinimalFactorizationsLongCycle.Statements.Section1
+      status: proved
+      note: 'Borel limit of the gap; not compared'
+    - source: 'Corollary 1.2(ii)'
+      lean: MinimalFactorizationsLongCycle.corollary1_2_ii_uniform
+      module: MinimalFactorizationsLongCycle.Statements.Section1
+      status: proved
+      note: 'Uniform limit of the smaller endpoint; not compared'
+    - source: 'Theorem 1.3(i)'
+      lean: MinimalFactorizationsLongCycle.theorem1_3_i_zero
+      module: MinimalFactorizationsLongCycle.Statements.Main
+      status: proved
+      note: 'c = 0, limit (L_0, L_0); compared in the first entry'
+    - source: 'Theorem 1.3(i)'
+      lean: MinimalFactorizationsLongCycle.theorem1_3_i_pos
+      module: MinimalFactorizationsLongCycle.Statements.Main
+      status: proved
+      note: 'c > 0, limit (L_c, L_c); compared in the first entry'
+    - source: 'Theorem 1.3(ii)'
+      lean: MinimalFactorizationsLongCycle.theorem1_3_ii
+      module: MinimalFactorizationsLongCycle.Statements.Main
+      status: proved
+      note: 'Limit (L_inf, L_inf); compared in the first entry'
+    - source: 'Theorem 1.3(iii)'
+      lean: MinimalFactorizationsLongCycle.theorem1_3_iii_forest
+      module: MinimalFactorizationsLongCycle.Statements.Main
+      status: proved
+      note: 'Forest limit L_inf; compared in the first entry'
+    - source: 'Theorem 1.3(iii)'
+      lean: MinimalFactorizationsLongCycle.theorem1_3_iii_partition
+      module: MinimalFactorizationsLongCycle.Statements.Main
+      status: proved
+      note: 'Partition limit L_0 or L_c; compared in the first entry'
+    - source: 'Lemma 2.1'
+      lean: MinimalFactorizationsLongCycle.lemma2_1
+      module: MinimalFactorizationsLongCycle.Statements.Section2
+      status: proved
+      note: 'Number of minimal factorizations; not compared'
+    - source: 'Lemma 2.2'
+      lean: MinimalFactorizationsLongCycle.lemma2_2
+      module: MinimalFactorizationsLongCycle.Statements.Section2
+      status: proved
+      note: 'Blocks and forest components; not compared'
+    - source: 'Lemma 2.3'
+      lean: MinimalFactorizationsLongCycle.lemma2_3
+      module: MinimalFactorizationsLongCycle.Statements.Section2
+      status: proved
+      note: 'Kreweras symmetry, empty prefix allowed; not compared'
+    - source: 'Lemma 2.4(i)'
+      lean: MinimalFactorizationsLongCycle.lemma2_4_i
+      module: MinimalFactorizationsLongCycle.Statements.Section2
+      status: proved
+      note: 'Corner indices; not compared'
+    - source: 'Lemma 2.4(ii)'
+      lean: MinimalFactorizationsLongCycle.lemma2_4_ii
+      module: MinimalFactorizationsLongCycle.Statements.Section2
+      status: proved
+      note: 'Corner indices; not compared'
+    - source: 'Lemma 2.4(iii)'
+      lean: MinimalFactorizationsLongCycle.lemma2_4_iii
+      module: MinimalFactorizationsLongCycle.Statements.Section2
+      status: proved
+      note: 'Corner index bounds; not compared'
+    - source: 'Proposition 2.5'
+      lean: MinimalFactorizationsLongCycle.proposition2_5
+      module: MinimalFactorizationsLongCycle.Statements.Section2
+      status: proved
+      note: 'Two-type BGW representation; not compared'
+    - source: 'Lemma 3.1(i)'
+      lean: MinimalFactorizationsLongCycle.lemma3_1_i
+      module: MinimalFactorizationsLongCycle.Statements.Section3Coding
+      status: proved
+      note: 'Walk coding of the counts; not compared'
+    - source: 'Lemma 3.1(ii)'
+      lean: MinimalFactorizationsLongCycle.lemma3_1_ii
+      module: MinimalFactorizationsLongCycle.Statements.Section3Coding
+      status: proved
+      note: 'Walk coding of the tree; not compared'
+    - source: 'Lemma 3.2(i)'
+      lean: MinimalFactorizationsLongCycle.lemma3_2_i
+      module: MinimalFactorizationsLongCycle.Statements.Section3Coding
+      status: proved
+      note: 'Cyclic lemma; not compared'
+    - source: 'Lemma 3.2(ii)'
+      lean: MinimalFactorizationsLongCycle.lemma3_2_ii
+      module: MinimalFactorizationsLongCycle.Statements.Section3Coding
+      status: proved
+      note: 'Rotation at the first minimum of the sums of B_i - 1; not compared'
+    - source: 'Lemma 3.3'
+      lean: MinimalFactorizationsLongCycle.lemma3_3
+      module: MinimalFactorizationsLongCycle.Statements.Section3Coding
+      status: proved
+      note: 'Endpoint factorization, n_3 >= -n_1; not compared'
+    - source: 'Corollary 3.4'
+      lean: MinimalFactorizationsLongCycle.corollary3_4_i
+      module: MinimalFactorizationsLongCycle.Statements.Section3Coding
+      status: proved
+      note: 'Black-root formula; not compared'
+    - source: 'Corollary 3.4'
+      lean: MinimalFactorizationsLongCycle.corollary3_4_ii
+      module: MinimalFactorizationsLongCycle.Statements.Section3Coding
+      status: proved
+      note: 'White-root formula, n_circ >= 1; not compared'
+    - source: 'Lemma 3.5(i)'
+      lean: MinimalFactorizationsLongCycle.lemma3_5_i
+      module: MinimalFactorizationsLongCycle.Statements.Section3Coding
+      status: proved
+      note: 'Borel parameters; not compared'
+    - source: 'Lemma 3.5(ii)'
+      lean: MinimalFactorizationsLongCycle.lemma3_5_ii
+      module: MinimalFactorizationsLongCycle.Statements.Section3Coding
+      status: proved
+      note: 'Variance asymptotics for K_n/n -> 0; not compared'
+    - source: 'Lemma 3.5(ii)'
+      lean: MinimalFactorizationsLongCycle.lemma3_5_ii_brownian
+      module: MinimalFactorizationsLongCycle.Statements.Section3Coding
+      status: proved
+      note: 'Variance asymptotics for K_n/sqrt(n) -> c > 0; not compared'
+    - source: 'Theorem 3.6'
+      lean: MinimalFactorizationsLongCycle.theorem3_6
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'Excursion limit of the tree paths, both trees, on [0,2]; compared'
+    - source: 'Proposition 3.7'
+      lean: MinimalFactorizationsLongCycle.proposition3_7
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'Bridge limit; not compared'
+    - source: 'Lemma 3.9'
+      lean: MinimalFactorizationsLongCycle.lemma3_9
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'Black local limit theorem; not compared'
+    - source: 'Lemma 3.10'
+      lean: MinimalFactorizationsLongCycle.lemma3_10
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'White local limit theorem at length floor(u K_n) + j; not compared'
+    - source: 'Lemma 3.11'
+      lean: MinimalFactorizationsLongCycle.lemma3_11
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'Unconditioned walks; not compared'
+    - source: 'Lemma 3.12(i)'
+      lean: MinimalFactorizationsLongCycle.lemma3_12_i
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'Root degree; not compared'
+    - source: 'Lemma 3.12(ii)'
+      lean: MinimalFactorizationsLongCycle.lemma3_12_ii
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'Root degree, shifted root; not compared'
+    - source: 'Lemma 3.12(iii)'
+      lean: MinimalFactorizationsLongCycle.lemma3_12_iii
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'Total variation on finite plane trees; not compared'
+    - source: 'Lemma 3.13'
+      lean: MinimalFactorizationsLongCycle.lemma3_13
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'At most two children; not compared'
+    - source: 'Lemma 3.14'
+      lean: MinimalFactorizationsLongCycle.lemma3_14
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'Lower tail of the black walk; not compared'
+    - source: 'Lemma 3.15'
+      lean: MinimalFactorizationsLongCycle.lemma3_15
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'No two large subtrees; not compared'
+    - source: 'Lemma 3.16'
+      lean: MinimalFactorizationsLongCycle.lemma3_16
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'Black characteristic function; not compared'
+    - source: 'Lemma 3.17'
+      lean: MinimalFactorizationsLongCycle.lemma3_17
+      module: MinimalFactorizationsLongCycle.Statements.Section3Limits
+      status: proved
+      note: 'White characteristic function; not compared'
+    - source: 'Lemma 4.1'
+      lean: MinimalFactorizationsLongCycle.lemma4_1
+      module: MinimalFactorizationsLongCycle.Statements.Section4Laminations
+      status: proved
+      note: 'For the closure of L(Z) (corrected); not compared'
+    - source: 'Section 4.1'
+      lean: MinimalFactorizationsLongCycle.lemma4_1_raw_ae
+      module: MinimalFactorizationsLongCycle.Statements.Section4Laminations
+      status: proved
+      note: 'L(X^exc) is closed almost surely; added; not compared'
+    - source: 'Lemma 4.2'
+      lean: MinimalFactorizationsLongCycle.lemma4_2
+      module: MinimalFactorizationsLongCycle.Statements.Section4Laminations
+      status: proved
+      note: '(H0), (H1prime), (H2), (H3) for X^exc; not compared'
+    - source: 'Lemma 4.2'
+      lean: MinimalFactorizationsLongCycle.lemma4_2_H1
+      module: MinimalFactorizationsLongCycle.Statements.Section4Laminations
+      status: proved
+      note: 'Printed (H1) for X^exc; not compared'
+    - source: 'Lemma 4.4'
+      lean: MinimalFactorizationsLongCycle.lemma4_4
+      module: MinimalFactorizationsLongCycle.Statements.Section4Laminations
+      status: proved
+      note: 'Complementary prefix, possibly empty; not compared'
+    - source: 'Lemma 4.9'
+      lean: MinimalFactorizationsLongCycle.lemma4_9
+      module: MinimalFactorizationsLongCycle.Statements.Section4Laminations
+      status: proved
+      note: 'With Z >= 0 (corrected); not compared'
+    - source: 'Section 3.1'
+      lean: MinimalFactorizationsLongCycle.exists_unique_igLevyLaw
+      module: MinimalFactorizationsLongCycle.Statements.Section4Laminations
+      status: proved
+      note: 'The law of X exists and is unique; added; compared'
+    - source: 'Section 3.1'
+      lean: MinimalFactorizationsLongCycle.exists_unique_igBridgeLaw
+      module: MinimalFactorizationsLongCycle.Statements.Section4Laminations
+      status: proved
+      note: 'The law of the bridge exists and is unique; added; compared'
+    - source: 'Section 3.1'
+      lean: MinimalFactorizationsLongCycle.isProbabilityMeasure_igExcursionLaw
+      module: MinimalFactorizationsLongCycle.Statements.Section4Laminations
+      status: proved
+      note: 'The law of X^exc is a probability measure; added; not compared'
+    - source: 'Section 3.1'
+      lean: MinimalFactorizationsLongCycle.aemeasurable_paperVervaat
+      module: MinimalFactorizationsLongCycle.Statements.Section4Laminations
+      status: proved
+      note: 'Measurability of the Vervaat transform; added; compared'
+    - source: 'Section 4.1'
+      lean: MinimalFactorizationsLongCycle.aemeasurable_paperCadlagCompacts
+      module: MinimalFactorizationsLongCycle.Statements.Section4Laminations
+      status: proved
+      note: 'Measurability of Z -> L(Z); added; compared in the first entry'
+    - source: 'Proposition 4.5'
+      lean: MinimalFactorizationsLongCycle.proposition4_5
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Under (H1prime) (corrected); not compared'
+    - source: 'Lemma 4.6'
+      lean: MinimalFactorizationsLongCycle.lemma4_6
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Forest and partition are close; not compared'
+    - source: 'Lemma 4.7'
+      lean: MinimalFactorizationsLongCycle.lemma4_7
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Under (H1prime) (corrected); not compared'
+    - source: 'Proposition 4.8'
+      lean: MinimalFactorizationsLongCycle.proposition4_8
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Scale D_n/sqrt(1-gamma) (corrected); not compared'
+    - source: 'Proposition 4.10'
+      lean: MinimalFactorizationsLongCycle.proposition4_10
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Deterministic convergence under (D0)-(D2); not compared'
+    - source: 'Lemma 4.11'
+      lean: MinimalFactorizationsLongCycle.lemma4_11
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Local limit theorems; not compared'
+    - source: 'Lemma 4.12'
+      lean: MinimalFactorizationsLongCycle.lemma4_12
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Black scale sigma_n sqrt(n - K_n) (corrected); not compared'
+    - source: 'Lemma 4.13'
+      lean: MinimalFactorizationsLongCycle.lemma4_13
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Black scale sigma_n sqrt(n - K_n) (corrected); not compared'
+    - source: 'Corollary 4.14'
+      lean: MinimalFactorizationsLongCycle.corollary4_14
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Coefficient sqrt(gamma/(1-gamma)) (corrected); compared in the first entry'
+    - source: 'Proposition 4.15'
+      lean: MinimalFactorizationsLongCycle.proposition4_15
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Scale D_n/sqrt(1-gamma) (corrected); not compared'
+    - source: 'Lemma 4.16(i)'
+      lean: MinimalFactorizationsLongCycle.lemma4_16_i
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Probability of the counts; not compared'
+    - source: 'Lemma 4.16(ii)'
+      lean: MinimalFactorizationsLongCycle.lemma4_16_ii
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'First step of the shifted-root tree; not compared'
+    - source: 'Lemma 4.16(iii)'
+      lean: MinimalFactorizationsLongCycle.lemma4_16_iii
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'For k >= 1 and a fixed i_0; not compared'
+    - source: 'Lemma 4.17(i)'
+      lean: MinimalFactorizationsLongCycle.lemma4_17_i
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Any sequence of centred real random variables; not compared'
+    - source: 'Lemma 4.17(ii)'
+      lean: MinimalFactorizationsLongCycle.lemma4_17_ii
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Exponential moments of the white step; not compared'
+    - source: 'Lemma 4.17(iii)'
+      lean: MinimalFactorizationsLongCycle.lemma4_17_iii
+      module: MinimalFactorizationsLongCycle.Statements.Section4Trees
+      status: proved
+      note: 'Exponential moments of the ladder height; not compared'
+acknowledgements: >-
+  Lean, Mathlib and random-trees-lean.

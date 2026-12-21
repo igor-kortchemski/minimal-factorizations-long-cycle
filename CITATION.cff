@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "The geometry of random minimal factorizations of a long cycle via biconditioned bitype random trees: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/minimal-factorizations-long-cycle
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - minimal factorizations
+  - random laminations
+  - Brownian triangulation
+  - two-type Bienaymé-Galton-Watson trees
+  - Lévy processes
+abstract: >-
+  Lean 4 formalization of "The geometry of random minimal factorizations of a
+  long cycle via biconditioned bitype random trees" by Valentin Féray and Igor
+  Kortchemski (Ann. H. Lebesgue 1 (2018), 149-226), and of the authors'
+  corrigendum of 28 June 2021. All 40 numbered theorems, propositions, lemmas
+  and corollaries of the paper are stated and proved, with six companion
+  statements and the nine corrections that the report records, and without
+  assuming any result cited by the paper. The main results are the limits in
+  law of the laminations coded by the first K_n transpositions of a uniform
+  minimal factorization of the n-cycle (Theorem 1.3), the scaling limit of
+  the conditioned two-type trees towards the excursion of a Lévy process
+  (Theorem 3.6), and the joint bridge limit of Corollary 4.14, with the
+  coefficient sqrt(gamma/(1-gamma)). The proofs use only the axioms propext,
+  Classical.choice and Quot.sound. Produced with AI assistance; the Lean kernel
+  checks the proofs.
+references:
+  - type: article
+    title: "The geometry of random minimal factorizations of a long cycle via biconditioned bitype random trees"
+    authors:
+      - family-names: Féray
+        given-names: Valentin
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: Annales Henri Lebesgue
+    volume: 1
+    year: 2018
+    start: 149
+    end: 226
+    doi: 10.5802/ahl.5
+    url: https://doi.org/10.5802/ahl.5

@@ -1,0 +1,53 @@
+{
+  "challenge_module": "ChallengeExcursion",
+  "solution_module": "SolutionExcursion",
+  "theorem_names": [
+    "BGW.Skorokhod.instFunLikeDElemRealIccOfNat._proof_1",
+    "BGW.Skorokhod.dist_eq_j1Dist",
+    "BGW.Skorokhod.instBorelSpace",
+    "BGW.Skorokhod.restrict._proof_1",
+    "BGW.Skorokhod.restrict._proof_2",
+    "BGW.Skorokhod.DLoc.restrict._proof_1",
+    "BGW.Skorokhod.DLoc.restrict._proof_2",
+    "BGW.Skorokhod.stepPath._proof_1",
+    "BGW.Multitype.TwoType.zeroPadTime._proof_1",
+    "BGW.Multitype.TwoType.zeroPadTime._proof_2",
+    "BGW.Multitype.TwoType.isCadlag_zeroPadFun",
+    "BGW.Multitype.TwoType.measurable_zeroPad",
+    "MinimalFactorizationsLongCycle.igDensity._proof_1",
+    "MinimalFactorizationsLongCycle.IsIGBridgeLaw._proof_1",
+    "MinimalFactorizationsLongCycle.IsIGBridgeLaw._proof_2",
+    "MinimalFactorizationsLongCycle.IsIGBridgeLaw._proof_3",
+    "MinimalFactorizationsLongCycle.paperVervaatTime._proof_1",
+    "MinimalFactorizationsLongCycle.paperVervaatRotation._proof_1",
+    "MinimalFactorizationsLongCycle.paperVervaatRotation._proof_2",
+    "MinimalFactorizationsLongCycle.paperVervaatRotation._proof_3",
+    "MinimalFactorizationsLongCycle.paperVervaat._proof_1",
+    "BGW.PlaneTree.finite_size_eq",
+    "BGW.Multitype.TwoType.fintypeSizeCell._proof_1",
+    "BGW.Multitype.TwoType.fintypeSizeCell._proof_2",
+    "BGW.Multitype.TwoType.fintypeCountCell._proof_1",
+    "BGW.Multitype.TwoType.fintypeCountCell._proof_2",
+    "BGW.Probability.weightedFinitePMF._proof_1",
+    "BGW.Probability.weightedFinitePMF._proof_2",
+    "BGW.Probability.weightedFinitePMFNNReal._proof_1",
+    "BGW.Probability.weightedFinitePMFNNReal._proof_2",
+    "BGW.Multitype.TwoType.LongCycleFactorization.borelCountNormalizer_pos",
+    "BGW.Multitype.TwoType.LongCycleFactorization.rootCountNormalizer_pos",
+    "MinimalFactorizationsLongCycle.paperTreePathLaw._proof_1",
+    "MinimalFactorizationsLongCycle.paperPaddedTreePathLaw._proof_1",
+    "MinimalFactorizationsLongCycle.theorem3_6._proof_1",
+    "MinimalFactorizationsLongCycle.theorem3_6",
+    "MinimalFactorizationsLongCycle.exists_unique_igLevyLaw",
+    "MinimalFactorizationsLongCycle.exists_unique_igBridgeLaw",
+    "MinimalFactorizationsLongCycle.aemeasurable_paperVervaat"
+  ],
+  "definition_names": [
+    "BGW.Skorokhod.instMetricSpace"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

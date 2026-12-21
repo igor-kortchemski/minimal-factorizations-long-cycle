@@ -1,0 +1,44 @@
+name: Palomar full mechanical preflight
+
+# Manual dispatch only. Runs Palomar's official verifier (mode: full) on this commit.
+# It does not submit or register a result; inspect its mechanical report afterwards.
+# Two entries: comparator.json with formalization.yaml (Theorem 1.3 and Corollary 4.14), and
+# excursion/comparator.json with excursion/formalization.yaml (Theorem 3.6).
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: "Exactly 12 lowercase letters or digits"
+        required: true
+        type: string
+      entry:
+        description: "Entry to verify"
+        required: true
+        type: choice
+        options: [main, excursion]
+      authorization_relationship:
+        description: "Truthful relationship to the formalization (recorded in the report)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: ${{ !github.event.repository.private }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+      request_id: ${{ inputs.request_id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        ${{ format(
+          '{{"comparator_config_path":{0},"formalization_metadata_path":{1},"authorization_relationship":{2}}}',
+          toJSON(inputs.entry == 'excursion' && 'excursion/comparator.json' || 'comparator.json'),
+          toJSON(inputs.entry == 'excursion' && 'excursion/formalization.yaml' || 'formalization.yaml'),
+          toJSON(inputs.authorization_relationship)
+        ) }}
