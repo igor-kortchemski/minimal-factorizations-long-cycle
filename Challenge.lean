@@ -806,8 +806,10 @@ noncomputable def fintypeTwoCoordinateBridge (n a b : ℕ) : Fintype (TwoCoordin
       ⟨(p.val i).2, fintypeTwoCoordinateBridge._proof_4 n a b p i⟩)
   Fintype.ofInjective e (fintypeTwoCoordinateBridge._proof_5 n a b)
 attribute [instance] fintypeTwoCoordinateBridge
-/-- The weight `w•(x) Z°(x, y)` of a pair `(x, y)`: `x` black children, carrying `y` white
-grandchildren in all, with `Z°(x, y)` the total white weight of the ways to share them. -/
+/-- The weight `w•(x) Z°(x, y)` of a pair `(x, y)` for a black parent with `x` white
+children. The white children have `y` black children in total, so the residual walk uses
+the increment `y - 1`. The normalizer `Z°(x, y)` sums the products of white offspring
+weights over the ways to distribute the `y` black grandchildren among the `x` white children. -/
 noncomputable def twoCoordinateStepWeight (w : VertexType → ℕ → ℝ≥0) (x : ℕ × ℕ) : ℝ≥0 :=
   w .even x.1 * BGW.Probability.WeightedBridge.normalizer (w .odd) x.1 x.2
 /-- The weight of a sequence of pairs: the product of the weights of its pairs. -/

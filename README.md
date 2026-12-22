@@ -27,19 +27,29 @@ library and of both Solutions passed. On 21 December 2026, the [CI](https://gith
 Let $(\tau_1,\dots,\tau_{n-1})$ be a uniform minimal factorization of the cycle $(1\,2\,\cdots\,n)$
 into transpositions, with $j$ placed at $e^{-2\pi\mathrm i j/n}$, and $1\le K_n\le n-1$ for $n\ge2$.
 Let $F_n$ be the union of the chords of $\tau_1,\dots,\tau_{K_n}$, and $P_n$ the compact set drawn by
-the noncrossing partition of the cycles of $\tau_1\cdots\tau_{K_n}$. Depending on $K_n/\sqrt n$,
-$(F_n,P_n)$ converges in law, for the Hausdorff distance, to the unit circle $\mathbf L_0$, the
-Brownian triangulation $\mathbf L_\infty$, or a lamination $\mathbf L_c$ coded by the excursion
-$X^{\mathrm{exc}}$ of the Lévy process $X$ with
+the noncrossing partition of the cycles of $\tau_1\cdots\tau_{K_n}$. Theorem 1.3 describes
+convergence in law for the Hausdorff distance. If $K_n\to\infty$ and $K_n/\sqrt n\to0$, then
+$(F_n,P_n)$ converges jointly to $(\mathbf L_0,\mathbf L_0)$, where $\mathbf L_0$ is the unit circle.
+If $K_n/\sqrt n\to c\in(0,\infty)$, the joint limit is $(\mathbf L_c,\mathbf L_c)$, where
+$\mathbf L_c$ is coded by the excursion $X^{\mathrm{exc}}$ of the Lévy process $X$ with
 
 $$
 \mathbb E\big[e^{-\lambda X_t}\big]=\exp\Big(t\,c^2\big(1-\sqrt{1+2\lambda/c}\big)+t\lambda c\Big),\qquad \lambda\ge0
 $$
 
-(Theorem 1.3). The proof codes $P_n$ by a two-type BGW tree conditioned on its numbers of vertices of
-each type, whose rescaled coding path converges to $X^{\mathrm{exc}}$ when $K_n/\sqrt n\to c$
-(Theorem 3.6) and to Brownian bridges when $K_n/\sqrt n\to\infty$ (Corollary 4.14). Names are in the
-namespace `MinimalFactorizationsLongCycle`, in [Statements](MinimalFactorizationsLongCycle/Statements).
+If both $K_n/\sqrt n$ and $(n-K_n)/\sqrt n$ diverge, then $(F_n,P_n)$ converges jointly to
+$(\mathbf L_\infty,\mathbf L_\infty)$, where $\mathbf L_\infty$ is the Brownian triangulation
+(part (ii)). If $(n-K_n)/\sqrt n\to c\in[0,\infty)$, part (iii) gives the marginal limits
+$F_n\to\mathbf L_\infty$ and $P_n\to\mathbf L_c$ in law.
+
+The proof codes $P_n$ by a two-type BGW tree conditioned on its numbers of vertices of each type.
+When $K_n/\sqrt n\to c\in(0,\infty)$, its rescaled coding path converges to $X^{\mathrm{exc}}$
+(Theorem 3.6). When $K_n/\sqrt n\to\infty$ and $K_n/n\to\gamma\in[0,1)$, Corollary 4.14 gives
+a Brownian bridge limit for the rescaled residual path of the walk conditioned on both endpoint
+sums. In the same regime, the tree coding path converges to a Brownian excursion under the
+normalization of Proposition 4.15.
+Names are in the namespace `MinimalFactorizationsLongCycle`, in
+[Statements](MinimalFactorizationsLongCycle/Statements).
 
 | Paper | Lean | Statement |
 | --- | --- | --- |
